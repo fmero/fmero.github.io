@@ -1,18 +1,576 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Fiona Mero</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fiona Mero | Portfolio</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --bg-soft: #121933;
+      --panel: rgba(255,255,255,0.08);
+      --panel-strong: rgba(255,255,255,0.12);
+      --text: #f5f7ff;
+      --muted: #bcc5e0;
+      --accent: #b69cff;
+      --accent-2: #7dd3fc;
+      --border: rgba(255,255,255,0.14);
+      --shadow: 0 20px 50px rgba(0,0,0,0.35);
+      --radius: 24px;
+      --max: 1100px;
+    }
+
+    * {
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(182,156,255,0.22), transparent 28%),
+        radial-gradient(circle at top right, rgba(125,211,252,0.18), transparent 22%),
+        linear-gradient(180deg, #0a1022 0%, #0b1020 45%, #11182d 100%);
+      min-height: 100vh;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(var(--max), calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      background: rgba(11,16,32,0.6);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 0;
+      gap: 16px;
+    }
+
+    .brand {
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      font-size: 1.05rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .hero {
+      padding: 72px 0 48px;
+    }
+
+    .hero-card {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 28px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.10), rgba(255,255,255,0.05));
+      border: 1px solid var(--border);
+      border-radius: 32px;
+      padding: 34px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: auto -60px -60px auto;
+      width: 220px;
+      height: 220px;
+      background: radial-gradient(circle, rgba(182,156,255,0.25), transparent 65%);
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      color: #e8dcff;
+      background: rgba(182,156,255,0.16);
+      border: 1px solid rgba(182,156,255,0.28);
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(2.4rem, 5vw, 4.3rem);
+      line-height: 1;
+      margin: 0 0 16px;
+      letter-spacing: -1.8px;
+    }
+
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.7;
+      max-width: 620px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      margin-top: 28px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 18px;
+      border-radius: 14px;
+      font-weight: 700;
+      transition: 0.2s ease;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #111827;
+    }
+
+    .btn-secondary {
+      background: rgba(255,255,255,0.04);
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .hero-side {
+      display: grid;
+      gap: 16px;
+      align-content: start;
+    }
+
+    .mini-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 20px;
+    }
+
+    .mini-card h3 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+    }
+
+    .mini-card p,
+    .mini-card li {
+      color: var(--muted);
+      line-height: 1.6;
+      margin: 0;
+      font-size: 0.95rem;
+    }
+
+    .mini-card ul {
+      margin: 10px 0 0 18px;
+      padding: 0;
+    }
+
+    section {
+      padding: 28px 0;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .section-title h2 {
+      margin: 0;
+      font-size: 1.7rem;
+      letter-spacing: -0.6px;
+    }
+
+    .section-title p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .about-grid,
+    .project-grid,
+    .contact-grid {
+      display: grid;
+      gap: 18px;
+    }
+
+    .about-grid {
+      grid-template-columns: 1.1fr 0.9fr;
+    }
+
+    .project-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .contact-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.04));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 1.15rem;
+    }
+
+    .card p {
+      color: var(--muted);
+      line-height: 1.7;
+      margin: 0;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .tag {
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.10);
+      color: #edf1ff;
+      font-size: 0.88rem;
+    }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .project-top {
+      display: flex;
+      align-items: start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .project-type {
+      font-size: 0.8rem;
+      color: #e4d8ff;
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: rgba(182,156,255,0.14);
+      border: 1px solid rgba(182,156,255,0.24);
+      white-space: nowrap;
+    }
+
+    .project-links {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: auto;
+    }
+
+    .project-links a {
+      font-weight: 700;
+      color: #f2f5ff;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.11);
+      padding: 10px 12px;
+      border-radius: 12px;
+    }
+
+    .project-links a:hover,
+    .contact-card a:hover {
+      background: rgba(255,255,255,0.09);
+    }
+
+    .contact-card a {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.11);
+      font-weight: 700;
+    }
+
+    footer {
+      padding: 34px 0 56px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 900px) {
+      .hero-card,
+      .about-grid,
+      .project-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 44px;
+      }
+
+      .hero-card {
+        padding: 24px;
+      }
+
+      .section-title {
+        align-items: start;
+        flex-direction: column;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .nav-inner {
+        flex-direction: column;
+        align-items: start;
+      }
+
+      h1 {
+        letter-spacing: -1px;
+      }
+
+      .btn,
+      .project-links a,
+      .contact-card a {
+        width: 100%;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+      }
+    }
+  </style>
 </head>
 <body>
+  <nav class="nav">
+    <div class="container nav-inner">
+      <div class="brand">Fiona Mero</div>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+        <a href="resume.pdf" target="_blank">Resume</a>
+      </div>
+    </div>
+  </nav>
 
-    <h1>Fiona Mero</h1>
-    <p>Welcome to my portfolio website.</p>
+  <header class="hero container">
+    <div class="hero-card">
+      <div>
+        <span class="eyebrow">Economics & Statistics • Portfolio</span>
+        <h1>Building data-driven projects with a clean analytical lens.</h1>
+        <p>
+          I’m Fiona Mero, an Economics and Statistics student interested in analytics, finance, and decision-making. This portfolio highlights projects where I used data, modeling, and structured problem-solving to turn information into clear insights.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#projects">View My Projects</a>
+          <a class="btn btn-secondary" href="resume.pdf" target="_blank">Download Resume</a>
+        </div>
+      </div>
 
-    <h2>Projects</h2>
-    <ul>
-        <li>Project 1 - Coming soon</li>
-        <li>Project 2 - Coming soon</li>
-    </ul>
+      <div class="hero-side">
+        <div class="mini-card">
+          <h3>Focus Areas</h3>
+          <ul>
+            <li>Data analysis and visualization</li>
+            <li>Statistical modeling</li>
+            <li>Finance and business problem-solving</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h3>Tools</h3>
+          <p>Python, Excel, R, SQL, PowerPoint, GitHub</p>
+        </div>
+      </div>
+    </div>
+  </header>
 
+  <main class="container">
+    <section id="about">
+      <div class="section-title">
+        <h2>About Me</h2>
+        <p>A quick snapshot of who I am and what I enjoy building.</p>
+      </div>
+      <div class="about-grid">
+        <div class="card">
+          <h3>My Background</h3>
+          <p>
+            I’m a student with a strong interest in using quantitative skills to solve real problems. I enjoy projects that combine technical analysis with practical decision-making, especially in finance, research, and analytics settings.
+          </p>
+        </div>
+        <div class="card">
+          <h3>What I Bring</h3>
+          <p>
+            I like turning messy information into structured conclusions. Whether I’m analyzing trends, comparing models, or presenting results, I focus on clarity, logic, and impact.
+          </p>
+          <div class="tag-row">
+            <span class="tag">Analytical Thinking</span>
+            <span class="tag">Research</span>
+            <span class="tag">Problem Solving</span>
+            <span class="tag">Communication</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="section-title">
+        <h2>Projects</h2>
+        <p>Replace these details with your exact projects, links, and results.</p>
+      </div>
+      <div class="project-grid">
+        <article class="card project-card">
+          <div class="project-top">
+            <div>
+              <h3>Benefit Cost Analysis</h3>
+              <p>
+                Analyzed claims data, utilization patterns, and pricing assumptions to identify cost drivers and support decision-ready recommendations.
+              </p>
+            </div>
+            <span class="project-type">Analytics</span>
+          </div>
+          <div class="tag-row">
+            <span class="tag">Excel</span>
+            <span class="tag">Data Analysis</span>
+            <span class="tag">Financial Insight</span>
+          </div>
+          <div class="project-links">
+            <a href="#">View Project</a>
+            <a href="#">GitHub</a>
+          </div>
+        </article>
+
+        <article class="card project-card">
+          <div class="project-top">
+            <div>
+              <h3>Statistical Modeling Project</h3>
+              <p>
+                Compared Binomial, Poisson, and Normal models to evaluate which distribution best fits real-world count data and explain model limitations.
+              </p>
+            </div>
+            <span class="project-type">Statistics</span>
+          </div>
+          <div class="tag-row">
+            <span class="tag">R</span>
+            <span class="tag">Probability</span>
+            <span class="tag">Model Comparison</span>
+          </div>
+          <div class="project-links">
+            <a href="#">View Project</a>
+            <a href="#">Report</a>
+          </div>
+        </article>
+
+        <article class="card project-card">
+          <div class="project-top">
+            <div>
+              <h3>Research / Engineering Project</h3>
+              <p>
+                Contributed to a technical design project involving structured testing, iteration, and performance-focused analysis in a research environment.
+              </p>
+            </div>
+            <span class="project-type">Research</span>
+          </div>
+          <div class="tag-row">
+            <span class="tag">Research</span>
+            <span class="tag">Documentation</span>
+            <span class="tag">Technical Work</span>
+          </div>
+          <div class="project-links">
+            <a href="#">View Project</a>
+            <a href="#">Publication</a>
+          </div>
+        </article>
+
+        <article class="card project-card">
+          <div class="project-top">
+            <div>
+              <h3>Finance / Data Project</h3>
+              <p>
+                Built a project section for an additional finance, economics, or visualization-based analysis that shows your range and strengthens your portfolio.
+              </p>
+            </div>
+            <span class="project-type">Finance</span>
+          </div>
+          <div class="tag-row">
+            <span class="tag">Python</span>
+            <span class="tag">Visualization</span>
+            <span class="tag">Decision Support</span>
+          </div>
+          <div class="project-links">
+            <a href="#">View Project</a>
+            <a href="#">GitHub</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="section-title">
+        <h2>Contact</h2>
+        <p>Use real links here so recruiters can reach you quickly.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="card contact-card">
+          <h3>Email</h3>
+          <p>Add your professional email address here.</p>
+          <a href="mailto:yourname@email.com">Send Email</a>
+        </div>
+        <div class="card contact-card">
+          <h3>LinkedIn</h3>
+          <p>Add your LinkedIn profile so people can learn more about your experience.</p>
+          <a href="#" target="_blank">Open LinkedIn</a>
+        </div>
+        <div class="card contact-card">
+          <h3>GitHub</h3>
+          <p>Link your GitHub so visitors can explore code, notebooks, and project files.</p>
+          <a href="https://github.com/fmero" target="_blank">Open GitHub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 Fiona Mero. Built with HTML and CSS on GitHub Pages.
+  </footer>
 </body>
 </html>
